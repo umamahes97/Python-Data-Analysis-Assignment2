@@ -84,7 +84,6 @@ fare as the y-axis. Ensure the pickup column is converted to a datetime format b
 
 #### Sort the Data Frame by the Pickup column
 df1_sorted = df1.sort_values(by='Pickup')
-
 #### Re-plot the line chart using the sorted data
 plt.figure(figsize=(10,6))
 plt.plot(df1_sorted['Pickup'], df1_sorted['Fare'], marker='*', color='green')
@@ -96,12 +95,14 @@ plt.grid(True)
 plt.tight_layout()
 plt.show()
 
+<img width="940" height="529" alt="image" src="https://github.com/user-attachments/assets/04292f79-077f-49cd-8c57-a2beb98cddf3" />
+
+
 
 #### Bar Chart
 #### Create a bar chart to show the total fare for each pickup_borough. Group the data by pickup_borough and sum the fare for each group.
 #### Group the data by pickup_borough and sum the fare
 borough_fares = df1.groupby('Pickup_borough')['Fare'].sum().reset_index()
-
 #### Create the bar chart
 plt.figure(figsize=(6, 5))
 plt.bar(borough_fares['Pickup_borough'], borough_fares['Fare'], color=['skyblue', 'orange'])
@@ -111,6 +112,9 @@ plt.title('Total Fare by Pickup Borough')
 plt.grid(axis='y', linestyle='--', alpha=0.7)
 plt.show()
 
+<img width="940" height="529" alt="image" src="https://github.com/user-attachments/assets/d6bd8dd3-f1a8-4de5-86df-954d9aecabdf" />
+
+
 #### Pie Chart  
 Plot a pie chart showing the distribution of trips based on the payment method (credit card, cash, etc.). Each slice should represent the count of trips for a specific payment method. 
 
@@ -119,6 +123,9 @@ plt.pie(df1['Payment'].value_counts(), labels=df1['Payment'].value_counts().inde
 plt.title('Distribution of Trips by Payment Method')
 plt.axis('equal')
 plt.show()
+
+<img width="940" height="529" alt="image" src="https://github.com/user-attachments/assets/4ba33e83-85c1-4f22-be50-ebc7e67c59b7" />
+
 
 #### Histogram  
 Create a histogram to visualize the distribution of distance. Customize the number of bins for better granularity and ensure the plot is easy to interpret.
@@ -130,6 +137,9 @@ plt.ylabel('Frequency')
 plt.title('Distribution of Distance')
 plt.grid(axis='y', linestyle='--', alpha=0.7)
 plt.show()
+
+<img width="940" height="529" alt="image" src="https://github.com/user-attachments/assets/75e266b1-727b-46d7-aba1-f7c6a0e6df0f" />
+
 
 #### Box Plot  
 Plot a box plot to visualize the distribution of tip amounts for each pickup_borough. Use pickup_borough as the categorical axis and tip as the numeric axis.
@@ -143,11 +153,77 @@ plt.grid(axis='y', linestyle='--', alpha=0.7)
 plt.tight_layout()
 plt.show()
 
-
- 
-
+<img width="940" height="529" alt="image" src="https://github.com/user-attachments/assets/85511bcb-cb91-4913-a0af-79e76f6de90e" />
 
 
 
+#### Visualizations using Seaborn:  
+#### Count Plot  
+Create a count plot to visualize the number of trips in each pickup_borough. The x-axis should represent the boroughs, and the y-axis should show the count of trips.
+
+plt.figure(figsize=(8,6))
+sns.countplot(x='Pickup_borough', data=df1, hue='Pickup_borough', palette='Set2', legend=False)
+plt.xlabel('Pickup Borough')
+plt.ylabel('Count of Trips')
+plt.title("Number of Trips by Pickup Borough")
+plt.xticks(rotation=45)
+plt.show()
+
+<img width="940" height="529" alt="image" src="https://github.com/user-attachments/assets/7032bc95-1e82-4dcd-98f7-7d072d798dee" />
 
 
+
+#### Scatter Plot  
+Plot a scatter plot to show the relationship between distance and fare. Use distance on the x-axis and fare on the y-axis to visualize any correlation. Color the points based on the pickup_borough to differentiate the trips by their respective boroughs.  
+
+plt.figure(figsize=(10,6))
+sns.scatterplot(x='Distance', y='Fare', data=df1, hue='Pickup_borough', palette='Set2')
+plt.xlabel('Distance (miles)')
+plt.ylabel('Fare ($)')
+plt.title('Distance vs. Fare by Pickup Borough')
+plt.grid(True)
+plt.show()
+
+<img width="940" height="529" alt="image" src="https://github.com/user-attachments/assets/5fbea0de-5cfd-4a9f-b994-84dcddc248f1" />
+
+
+
+#### Heatmap  
+Plot a heatmap to visualize the correlation between numerical variables such as distance, fare, tip, tolls, and total. Use a correlation matrix to highlight the relationships.  
+
+plt.figure(figsize=(10, 6))
+correlation_matrix = df1[['Distance', 'Fare', 'Tip', 'Tolls', 'Total']].corr()
+sns.heatmap(correlation_matrix, annot=True, cmap='coolwarm', fmt=".2f", linewidths=0.5)
+plt.title('Correlation Heatmap')
+plt.show()
+
+<img width="940" height="529" alt="image" src="https://github.com/user-attachments/assets/88cf1e14-c63e-45b9-85d8-78045ba698d0" />
+
+
+#### Pair Plot  
+Create a pair plot to visualize the pairwise relationships between distance, fare, tip, and total. Color the data points according to the pickup_zone column. to compare how different zones affect these variables.
+
+plt.figure(figsize=(10, 6))
+sns.pairplot(df1[['Distance', 'Fare', 'Tip', 'Total', 'Pickup_zone']], hue='Pickup_zone', palette='Set2')
+plt.suptitle('Pair Plot of Distance, Fare, Tip, Total, and Pickup Zone', y=1.02)
+plt.show()
+
+<img width="940" height="529" alt="image" src="https://github.com/user-attachments/assets/22de1668-fa47-4e5d-a22b-5d6594d36029" />
+
+
+#### Violin Plot  
+Plot a violin plot to show the distribution of fare for each payment method. Use the payment method as the categorical axis and fare as the numeric axis to visualize its distribution.
+
+plt.figure(figsize=(8, 6))
+sns.violinplot(x='Payment', y='Fare', data=df1, hue='Payment', palette='Set2', legend=False)
+plt.xlabel('Payment Method')
+plt.ylabel('Fare ($)')
+plt.title('Distribution of Fare by Payment Method')
+plt.grid(axis='y', linestyle='--', alpha=0.7)
+plt.show()
+
+<img width="940" height="529" alt="image" src="https://github.com/user-attachments/assets/da277c64-a624-4573-949e-faf886ac3915" />
+
+#### Conclusion:
+  In this Assignment, I analyzed taxi trip data using Python, Pandas, Matplotlib, and Seaborn. I performed data cleaning, handled missing values, and explored patterns in fares, trip distances, and tips. I also created visualizations such as line charts and box plots to understand fare trends and tip distributions across pickup boroughs. This project helped me improve my data cleaning, analysis, and visualization skills.
+Overall, this analysis provided useful insights into taxi trip patterns and helped me gain practical experience in data analysis.
