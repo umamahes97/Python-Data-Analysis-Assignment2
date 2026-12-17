@@ -44,5 +44,30 @@
 - **Google Colab / Jupyter Notebook** for running the code
 - **Excel** as the dataset format
 
+### Loading the Taxis Dataset 
+df = sns.load_dataset("taxis")
+df1 = pd.read_excel("taxis.xlsx")
+<img width="940" height="529" alt="image" src="https://github.com/user-attachments/assets/6eece846-8535-4723-9974-ae0cce680dca" />
+
+<img width="940" height="529" alt="image" src="https://github.com/user-attachments/assets/b5b86bb0-145a-4e93-822c-73ac3413e036" />
+
+### Handling Missing Values: 
+● Check for missing values in the dataset and identify columns with missing data. 
+● Impute missing values using appropriate strategies based on the column type (e.g., using the mean, median, or mode for numerical columns and the mode for categorical columns).
+<img width="940" height="529" alt="image" src="https://github.com/user-attachments/assets/0a5b15f8-0e97-40b4-8f3a-14b7e64e6976" />
+
+<img width="940" height="529" alt="image" src="https://github.com/user-attachments/assets/3ddf4cb2-7597-4372-8aec-fd3d29ea6b51" />
+
+<img width="940" height="619" alt="image" src="https://github.com/user-attachments/assets/d2cbe4a5-c0cb-4567-83e7-164fc27c68d9" />
+
+
+
+
+
+ 
+
+
+
+
 
 
