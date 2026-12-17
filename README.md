@@ -60,8 +60,88 @@ df1 = pd.read_excel("taxis.xlsx")
 
 <img width="940" height="619" alt="image" src="https://github.com/user-attachments/assets/d2cbe4a5-c0cb-4567-83e7-164fc27c68d9" />
 
+print(df1[['Fare', 'Distance', 'Tip', 'Total']].agg(['min', 'mean', 'max']))
+        Fare  Distance    Tip   Total
+min    5.000    0.4900  0.000   9.300
+mean  10.625    2.2755  1.304  15.454
+max   27.000    7.7000  6.150  36.950
+
+print(df1['Payment'].fillna('Unknown').value_counts())
+Payment
+credit card    14
+cash            6
+
+print(df1['Pickup_borough'].value_counts())
+Pickup_borough
+Manhattan    19
+Queens        1
+Name: count, dtype: int64
+
+### Visualizations using Matplotlib/Pandas Plot:  
+#### Line Chart  
+Plot a line chart to visualize the fare over time, using the pickup timestamp as the x-axis and 
+fare as the y-axis. Ensure the pickup column is converted to a datetime format before plotting. 
+
+#### Sort the Data Frame by the Pickup column
+df1_sorted = df1.sort_values(by='Pickup')
+
+#### Re-plot the line chart using the sorted data
+plt.figure(figsize=(10,6))
+plt.plot(df1_sorted['Pickup'], df1_sorted['Fare'], marker='*', color='green')
+plt.xlabel('Pickup Timestamp')
+plt.ylabel('Fare')
+plt.xticks(rotation=45)
+plt.title('Fare Over Time (Sorted Chronologically)')
+plt.grid(True)
+plt.tight_layout()
+plt.show()
 
 
+#### Bar Chart
+#### Create a bar chart to show the total fare for each pickup_borough. Group the data by pickup_borough and sum the fare for each group.
+#### Group the data by pickup_borough and sum the fare
+borough_fares = df1.groupby('Pickup_borough')['Fare'].sum().reset_index()
+
+#### Create the bar chart
+plt.figure(figsize=(6, 5))
+plt.bar(borough_fares['Pickup_borough'], borough_fares['Fare'], color=['skyblue', 'orange'])
+plt.xlabel('Pickup Borough')
+plt.ylabel('Total Fare ($)')
+plt.title('Total Fare by Pickup Borough')
+plt.grid(axis='y', linestyle='--', alpha=0.7)
+plt.show()
+
+#### Pie Chart  
+Plot a pie chart showing the distribution of trips based on the payment method (credit card, cash, etc.). Each slice should represent the count of trips for a specific payment method. 
+
+plt.figure(figsize=(5,5))
+plt.pie(df1['Payment'].value_counts(), labels=df1['Payment'].value_counts().index, autopct='%1.1f%%', startangle=90)
+plt.title('Distribution of Trips by Payment Method')
+plt.axis('equal')
+plt.show()
+
+#### Histogram  
+Create a histogram to visualize the distribution of distance. Customize the number of bins for better granularity and ensure the plot is easy to interpret.
+
+plt.figure(figsize=(8, 6))
+plt.hist(df1['Distance'], bins=20, color='skyblue', edgecolor='black')
+plt.xlabel('Distance (miles)')
+plt.ylabel('Frequency')
+plt.title('Distribution of Distance')
+plt.grid(axis='y', linestyle='--', alpha=0.7)
+plt.show()
+
+#### Box Plot  
+Plot a box plot to visualize the distribution of tip amounts for each pickup_borough. Use pickup_borough as the categorical axis and tip as the numeric axis.
+
+plt.figure(figsize=(8, 6))
+sns.boxplot(x='Pickup_borough', y='Tip', data=df1, hue='Pickup_borough', palette='Set2', legend=False)
+plt.xlabel('Pickup Borough')
+plt.ylabel('Tip Amount ($)')
+plt.title('Distribution of Tip Amounts by Pickup Borough')
+plt.grid(axis='y', linestyle='--', alpha=0.7)
+plt.tight_layout()
+plt.show()
 
 
  
